@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b12">
+<title>para vos ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#100b12;--pink:#e7a6bd;--soft:#f4dce5;--muted:#bdaab5;--card:#1b121d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#382033 0%,#1a111d 38%,var(--bg) 75%);color:var(--soft);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 82% 24%,#f2b6cc 99%,transparent),radial-gradient(1px 1px at 65% 75%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 83%,#f2b6cc 99%,transparent),radial-gradient(1px 1px at 91% 91%,#fff 99%,transparent);background-size:240px 240px}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.screen{width:min(100%,470px);text-align:center;animation:fade .8s ease both}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d49bb2}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(35px,9vw,52px);line-height:1.13;margin:18px 0 12px}
+p{color:var(--muted);line-height:1.7;font-size:14px}
+.heart{font-size:26px;color:var(--pink);margin:20px 0;filter:drop-shadow(0 0 14px #d36c9b88)}
+button{border:1px solid #bd7898;background:linear-gradient(135deg,#8e496c,#63344f);color:white;padding:14px 24px;border-radius:999px;font:600 13px 'DM Sans',sans-serif;letter-spacing:.04em;box-shadow:0 8px 28px #0005;cursor:pointer;transition:transform .2s,filter .2s}
+button:active{transform:scale(.97)}
+button.secondary{background:transparent;border:1px solid #765064;color:#d8b9c8;box-shadow:none;margin-left:8px}
+#noMessage{min-height:22px;margin:14px 0 0;color:#e7a6bd;font-size:13px}
+.envelope{width:180px;height:120px;margin:30px auto 26px;position:relative;background:#75445f;border-radius:8px;box-shadow:0 18px 45px #0007;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#9a5a79;clip-path:polygon(0 0,100% 0,50% 57%)}
+.envelope:after{content:"";position:absolute;inset:0;background:#60364f;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+.seal{position:absolute;z-index:2;left:50%;top:55%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#dca2b9;color:#542b42;display:grid;place-items:center;font-size:17px}
+.hidden{display:none}
+.letter-wrap{width:min(100%,490px);text-align:left;animation:rise .8s ease both}
+.paper{background:linear-gradient(145deg,#241824,#1a121c);border:1px solid #71445d88;border-radius:18px;padding:27px 23px;box-shadow:0 22px 70px #0008}
+.paper-top{text-align:center;margin-bottom:22px}
+.paper h2{font:500 29px 'Playfair Display',serif;text-align:center;margin:8px 0 18px;color:#f3dce6}
+.letter{font-size:14px;line-height:1.85;color:#e1ccd7;white-space:pre-line}
+.letter p{font-size:14px;color:#e1ccd7;margin:0 0 17px}
+.signature{font:italic 22px 'Playfair Display',serif;color:var(--pink);text-align:right;margin-top:22px}
+.question{text-align:center;margin-top:28px;padding:24px 15px 8px}
+.question h2{font-size:34px}
+.question p{margin:0 0 18px}
+footer{text-align:center;color:#806a79;font-size:10px;letter-spacing:.12em;margin-top:22px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:600px){.paper{padding:36px 38px}.letter,.letter p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="screen" id="intro">
+    <div class="eyebrow">14 de diciembre · tres meses</div>
+    <div class="envelope"><div class="seal">♡</div></div>
+    <h1>tengo algo<br><i>para vos</i></h1>
+    <p>hice esto pensando en vos.<br>espero que te guste tanto como a mí hacerlo.</p>
+    <div class="heart">♡</div>
+    <button onclick="openLetter()">abrir cartita</button>
+  </section>
+
+  <section class="letter-wrap hidden" id="letter">
+    <div class="paper">
+      <div class="paper-top">
+        <div class="eyebrow">para la persona que hace mis días más lindos</div>
+        <div class="heart">♡</div>
+      </div>
+      <h2>felices 3 meses, mi amor</h2>
+      <div class="letter">
+        <p>holaaaa miamorrr, ya llevamos 3 meses hablando. pasó rapidísimo el tiempo, la verdad. hay tantas cosas que me gustaría decirte pero que realmente no sé cómo expresar.</p>
+        <p>desde que llegaste a mi vida la fuiste mejorando poco a poco con tu manera de ser y tu manera de reírte, tu humor, todo en vos me hacía sentir que estaba donde hace rato quería estar. desde el primer momento me hiciste sentir muy cómodo a tu lado y eso para mí significa un montonazo.</p>
+        <p>la cantidad de cosas que pasaron desde que nos conocimos es increíble. amo compartir mi tiempo con vos, molestarte, hacerte reír y enojar, contarte boludeces que no entendés, escucharte hablar o simplemente estar al lado tuyo sin hacer nada.</p>
+        <p>sé que por ahí no soy el mejor novio del mundo ni nada por el estilo, pero te prometo que me voy a esforzar por cada día ser un mejor novio para vos y hacer hasta lo imposible para verte feliz, miamor. porque así como vos me hacés sentir seguro y demasiado feliz, quiero devolverte lo mismo e incluso más.</p>
+        <p>quiero que sepas que no importa cuánto tiempo pase, siempre voy a seguir eligiéndote a vos, porque realmente no hay nadie con quien preferiría compartir todo este tiempo. quiero seguir viviendo cosas juntos, conocerte cada vez más, acompañarte en tus días buenos y malos y estar para vos siempre que me necesites.</p>
+        <p>no quiero que esto que tenemos se quede solamente en lo que somos ahora, porque si hay algo de lo que estoy seguro es de que quiero que seas vos la persona con la que pueda compartir todo esto.</p>
+        <p>por eso quería preguntarte algo que hace tiempo tengo ganas de preguntarte...</p>
+      </div>
+      <div class="signature">t amo mega muchisimo ♡</div>
+    </div>
+    <div class="question">
+      <div class="heart">♡</div>
+      <h2>¿querés ser<br>mi novia?</h2>
+      <p>me harías la persona más feliz del mundo.</p>
+      <div class="choices">
+        <button id="yesButton" onclick="sayYes()">sí, quiero ♡</button>
+        <button class="secondary" id="noButton" onclick="sayNo()">no</button>
+      </div>
+      <p id="noMessage" aria-live="polite"></p>
+      <footer>HECHO CON AMOR, POR MÍ Y PARA VOS</footer>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="yes">
+    <div class="heart" style="font-size:42px">♡</div>
+    <div class="eyebrow">mi respuesta favorita</div>
+    <h1>este es el comienzo de la mejor relacion del mundo<br><i></i></h1>
+    <p>te amo muchísimo, miamor.<br>gracias por darme la oportunidad de ser tu novio :)</p>
+    <div class="heart">♡</div>
+  </section>
+</main>
+<script>
+function openLetter(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('letter').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let noClicks = 0;
+function sayNo(){
+  noClicks++;
+  const yesButton = document.getElementById('yesButton');
+  const message = document.getElementById('noMessage');
+  const scale = Math.min(1 + noClicks * 0.12, 1.6);
+  yesButton.style.transform = `scale(${scale})`;
+
+  const messages = [
+    '¿incorrecto? 👀',
+    'mmm, creo que ese botón no era jsjs',
+    '¿segura? el sí está cada vez más grande ♡',
+    'bueno, te dejo pensarlo... igual tu respuesta vale 💗'
+  ];
+  message.textContent = messages[Math.min(noClicks - 1, messages.length - 1)];
+}
+function sayYes(){
+  document.getElementById('letter').classList.add('hidden');
+  document.getElementById('yes').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
